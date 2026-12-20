@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
 import struct
+from pathlib import Path
 
 import pytest
 
@@ -308,6 +308,8 @@ def test_landing_pages_show_the_trace_instance_pipeline() -> None:
 
 def test_docs_homepage_uses_a_balanced_hero_wordmark() -> None:
     text = (REPO_ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    assert "template: article.html" in text
+    text = (REPO_ROOT / "docs/overrides/article.html").read_text(encoding="utf-8")
     assert 'class="trace-hero__brand"' in text
     assert 'class="trace-hero__mark" src="assets/brand/trace-mark.svg"' in text
 
@@ -413,3 +415,75 @@ def test_research_page_has_all_base_trace_benchmark_results() -> None:
             ),
         ]
         assert rows_by_label[benchmark["display"]] == expected
+
+
+def test_article_samples_match_the_published_catalog() -> None:
+    root = REPO_ROOT / "docs/assets/article"
+    catalog = json.loads((root / "catalog.json").read_text())
+    registry = json.loads((REPO_ROOT / "docs/task_catalog/catalog.v1.json").read_text())
+    assert catalog == {
+        t["task_id"]: [t["answer_type"], t["reasoning_operations"]]
+        for t in registry["tasks"]
+    }
+    examples = json.loads((root / "examples.json").read_text())
+    programs = {r["task"] for r in examples}
+    assert len(programs) == 25
+    assert len({k.split("__")[0] for k in programs}) == 11
+    assert {(r["task"], r["seed"]) for r in examples} == {
+        (k, seed) for k in programs for seed in (42, 44)
+    }
+    for r in examples:
+        assert r["task"] in catalog
+        stem = r["task"][5:] + "-" + str(r["seed"])
+        item = json.loads((root / (stem + ".json")).read_text())
+        assert item["reward"] == 1
+        assert r["answer"]["type"] == item["contract"]["answer"]["type"]
+        for suffix in (".webp", "-overlay.webp"):
+            assert (root / (stem + suffix)).read_bytes()[8:12] == b"WEBP"
+        if stem == "graph__metro__shortest_path_length-42":
+            assert r["answer"]["value"] == 5
+            assert item["trace"]["source_label"] == "Sak"
+            assert item["trace"]["goal_label"] == "Sah"
+
+
+def test_article_results_match_paired_study() -> None:
+    from statistics import mean, stdev
+
+    root = REPO_ROOT / "docs/assets/article"
+    data = json.loads((root / "results.json").read_text())
+    benchmarks = data["benchmarks"]
+    assert tuple(b["name"] for b in benchmarks) == EXPECTED_RESEARCH_BENCHMARKS
+    assert len({b["group"] for b in benchmarks}) == 6
+    for b in benchmarks:
+        assert len(b["scores"]) == 8
+        assert all(len(values) == 3 for values in b["scores"].values())
+    for size, expected, accuracy in (
+        ("3B", (3.51, 0.25), (489, 821)),
+        ("7B", (4.06, 0.41), (685, 1031)),
+    ):
+        changes = [
+            mean(
+                b["scores"][size + " TRACE"][i] - b["scores"][size + " Base"][i]
+                for b in benchmarks
+            )
+            for i in range(3)
+        ]
+        assert (round(mean(changes), 2), round(stdev(changes), 2)) == expected
+        sample = data["validation"][size]
+        counts = sample["counts"]
+        assert sum(counts.values()) == 2000
+        assert (
+            counts["both"] + counts["loss"],
+            counts["both"] + counts["gain"],
+        ) == accuracy
+        for outcome, votes in {
+            "gain": (False, True),
+            "loss": (True, False),
+            "both": (True, True),
+            "neither": (False, False),
+        }.items():
+            rows = [r for r in sample["examples"] if r["outcome"] == outcome]
+            assert len(rows) == len({r["domain"] for r in rows}) == 4
+            for row in rows:
+                assert (root / row["image"]).is_file()
+                assert (row["base"]["correct"], row["trained"]["correct"]) == votes

@@ -23,22 +23,17 @@ TRACE_VALIDATION_SUMMARY = (
 )
 
 
-def test_landing_quickstarts_follow_the_domain_montage() -> None:
-    pages = {
-        "README.md": (
-            "docs/assets/paper-domain-montage/trace-paper-domain-montage.png",
-            "## How Trace Works",
-        ),
-        "docs/README.md": (
-            "assets/paper-domain-montage/trace-paper-domain-montage.png",
-            "## How Trace works",
-        ),
-    }
+def test_landing_pages_position_examples_and_generation_guide() -> None:
+    montage = "assets/paper-domain-montage/trace-paper-domain-montage.png"
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.index("docs/" + montage) < readme.index("## Try Trace")
+    assert readme.index("## Try Trace") < readme.index("## How Trace Works")
 
-    for relative_path, (montage, architecture_heading) in pages.items():
-        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
-        assert text.index(montage) < text.index("## Try Trace")
-        assert text.index("## Try Trace") < text.index(architecture_heading)
+    article = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+    method = article.index('<section id="how-trace-works">')
+    explorer = article.index('<section id="try-trace">')
+    assert article.index('<figure id="metro"') < method < explorer
+    assert explorer < article.index(montage) < article.index('id="explore"')
 
 
 def test_live_demo_link_is_above_the_domain_montage() -> None:
@@ -120,10 +115,10 @@ def test_primary_resource_links_stay_focused() -> None:
     assert ">Reproduce</a>" not in hero_links
 
 
-def test_landing_pages_keep_external_transfer_as_the_single_results_section() -> None:
+def test_landing_pages_separate_external_transfer_from_trace_validation() -> None:
     pages = {
         "README.md": "## External Benchmark Transfer",
-        "docs/README.md": "## External benchmark transfer",
+        "docs/README.md": '<section id="external-benchmark-transfer">',
     }
     for relative_path, transfer_heading in pages.items():
         text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
@@ -134,6 +129,10 @@ def test_landing_pages_keep_external_transfer_as_the_single_results_section() ->
         assert text.index(transfer_heading) < text.index(
             "<!-- trace-eval-v1-base-trace-table:start -->"
         )
+        if relative_path == "docs/README.md":
+            assert normalized.index(transfer_heading) < normalized.index(
+                '<section id="predictions">'
+            ) < normalized.index(TRACE_VALIDATION_SUMMARY)
         assert "Improvement: +16.60" not in text
 
 
