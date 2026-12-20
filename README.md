@@ -159,7 +159,7 @@ uses CC BY 4.0. See [third-party notices](THIRD_PARTY_NOTICES.md) and [model and
 
 ## Citation
 
-If you use Trace in your research, please cite the paper.
+If you use Trace in your research, please cite the [paper](https://arxiv.org/abs/2607.19790). [Citation metadata](CITATION.cff)
 
 ```bibtex
 @article{alam2026trace,
@@ -170,5 +170,3 @@ If you use Trace in your research, please cite the paper.
   url = {https://arxiv.org/abs/2607.19790}
 }
 ```
-
-[Paper on arXiv](https://arxiv.org/abs/2607.19790) · [Citation metadata](CITATION.cff)
