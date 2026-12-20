@@ -79,7 +79,6 @@ def test_readme_leads_with_the_verified_transfer_result() -> None:
 def test_readme_links_to_the_article_benchmark_table() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "https://maveryn.github.io/trace/#external-benchmark-transfer" in readme
-    assert "https://maveryn.github.io/trace/#predictions" in readme
     assert "trace-eval-v1-base-trace-table:start" not in readme
     article = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
     assert article.count(BENCHMARK_EXPANDER) == 1
@@ -116,26 +115,22 @@ def test_primary_resource_links_stay_focused() -> None:
     assert ">Reproduce</a>" not in hero_links
 
 
-def test_landing_pages_separate_external_transfer_from_trace_validation() -> None:
-    pages = {
-        "README.md": "## External Benchmark Transfer",
-        "docs/README.md": '<section id="external-benchmark-transfer">',
-    }
-    for relative_path, transfer_heading in pages.items():
-        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
-        normalized = " ".join(text.split())
-        assert "## TRACE Validation" not in text
-        assert "## TRACE validation" not in text
-        assert normalized.count(TRACE_VALIDATION_SUMMARY) == 1
-        assert normalized.index(transfer_heading) < normalized.index(TRACE_VALIDATION_SUMMARY)
-        if relative_path == "docs/README.md":
-            assert text.index(transfer_heading) < text.index(
-                "<!-- trace-eval-v1-base-trace-table:start -->"
-            )
-            assert normalized.index(transfer_heading) < normalized.index(
-                '<section id="predictions">'
-            ) < normalized.index(TRACE_VALIDATION_SUMMARY)
-        assert "Improvement: +16.60" not in text
+def test_held_out_predictions_stay_in_the_article() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "## External Benchmark Transfer" in readme
+    assert TRACE_VALIDATION_SUMMARY not in " ".join(readme.split())
+
+    article = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+    normalized = " ".join(article.split())
+    assert normalized.count(TRACE_VALIDATION_SUMMARY) == 1
+    transfer = normalized.index('<section id="external-benchmark-transfer">')
+    assert transfer < normalized.index("<!-- trace-eval-v1-base-trace-table:start -->")
+    assert (
+        transfer
+        < normalized.index('<section id="predictions">')
+        < normalized.index(TRACE_VALIDATION_SUMMARY)
+    )
+    assert "Improvement: +16.60" not in article
 
 
 def test_readme_keeps_installation_brief_and_links_the_full_guide() -> None:

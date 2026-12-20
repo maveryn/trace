@@ -95,11 +95,6 @@ the gain in percentage points.
 
 [Compare all 24 benchmarks](https://maveryn.github.io/trace/#external-benchmark-transfer) by model, category and decoding seed, or [download the scores](docs/assets/article/results.json).
 
-### Held-out Trace instances (accuracy, %)
-
-On 2,000 unseen TRACE instances, accuracy improves from 24.45 to 41.05 at 3B
-and from 34.25 to 51.55 at 7B. [Inspect paired predictions](https://maveryn.github.io/trace/#predictions) to see where training helped or hurt.
-
 ## Released models
 
 | Released checkpoint | Base model |
