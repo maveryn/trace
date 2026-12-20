@@ -468,6 +468,16 @@ def test_article_results_match_paired_study() -> None:
             for i in range(3)
         ]
         assert (round(mean(changes), 2), round(stdev(changes), 2)) == expected
+        # The README keeps the aggregate comparison, including between-seed variation.
+        row = [f"Qwen2.5-VL-{size}"]
+        for checkpoint in ("Base", "TRACE"):
+            scores = [
+                mean(b["scores"][f"{size} {checkpoint}"][i] for b in benchmarks)
+                for i in range(3)
+            ]
+            row.append(f"{mean(scores):.2f} ± {stdev(scores):.2f}")
+        row.append(f"{mean(changes):+.2f} ± {stdev(changes):.2f}")
+        assert "| " + " | ".join(row) + " |" in (REPO_ROOT / "README.md").read_text()
         sample = data["validation"][size]
         counts = sample["counts"]
         assert sum(counts.values()) == 2000

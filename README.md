@@ -3,8 +3,7 @@
 </h1>
 
 <div align="center">
-  <strong>A Taxonomy-Guided Environment for Multidomain Visual Reasoning</strong><br>
-  Md Tanvirul Alam
+  <strong>A Taxonomy-Guided Environment for Multidomain Visual Reasoning</strong>
 </div>
 
 <p align="center">
@@ -20,7 +19,8 @@ verifiable answers. Choose from **1,000 task programs**, **277 scenes** and
 **11 domains**. Each example includes an image, a question, the answer,
 a visual annotation and a record of how the answer was computed.
 
-Training Qwen2.5-VL-3B and 7B on 64,000 Trace instances improved the
+Reinforcement learning with verifiable rewards (RLVR) on 64,000 Trace instances
+improved Qwen2.5-VL-3B and 7B performance, raising the
 macro-average across 24 external benchmarks by **+3.51** and **+4.06 percentage
 points**, respectively.
 
@@ -81,7 +81,21 @@ their image coordinates as the annotation.
 
 ## External Benchmark Transfer
 
-[Compare all 24 benchmarks](https://maveryn.github.io/trace/#external-benchmark-transfer) by model, category and decoding seed.
+Each of the 24 benchmarks contributes equally. RLVR improved the mean score on
+21 benchmarks at 3B and all 24 at 7B.
+
+| Model | Base (%) | After RLVR (%) | Paired gain (pp) |
+| --- | ---: | ---: | ---: |
+| Qwen2.5-VL-3B | 39.34 ± 0.63 | 42.85 ± 0.39 | +3.51 ± 0.25 |
+| Qwen2.5-VL-7B | 47.93 ± 0.30 | 51.99 ± 0.17 | +4.06 ± 0.41 |
+
+Values show the mean ± sample standard deviation across decoding seeds 42, 43
+and 44. We pair base and trained scores by benchmark and seed before computing
+the gain in percentage points.
+
+[Compare all 24 benchmarks](https://maveryn.github.io/trace/#external-benchmark-transfer) by model, category and decoding seed, or [download the scores](docs/assets/article/results.json).
+
+### Held-out Trace instances (accuracy, %)
 
 On 2,000 unseen TRACE instances, accuracy improves from 24.45 to 41.05 at 3B
 and from 34.25 to 51.55 at 7B. [Inspect paired predictions](https://maveryn.github.io/trace/#predictions) to see where training helped or hurt.
@@ -142,19 +156,7 @@ print(result[0]["generated_text"])
 
 ## Citation
 
-If you use Trace, please cite:
-
-```bibtex
-@misc{alam2026trace,
-  title         = {Trace: A Taxonomy-Guided Environment for Multidomain Visual Reasoning},
-  author        = {Alam, Md Tanvirul},
-  year          = {2026},
-  eprint        = {2607.19790},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2607.19790}
-}
-```
+See [CITATION.cff](CITATION.cff) for citation metadata and [arXiv](https://arxiv.org/abs/2607.19790) for the paper and BibTeX.
 
 ## Contributing and licensing
 

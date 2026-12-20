@@ -58,7 +58,7 @@ description: Explore visual reasoning tasks, replay their verification, and comp
 <div>
 <h2>Abstract</h2>
 <p>Training a model to reason about images requires problems with reliable answers. Trace generates a scene, executes a task program on that scene and renders the image from the same underlying state. The program supplies both the correct answer and the visual evidence that supports it.</p>
-<p>We train Qwen2.5-VL at two scales on 64,000 generated instances. Across 24 external benchmarks, the mean score increases by <strong>3.51 percentage points at 3B</strong> and <strong>4.06 points at 7B</strong>. We examine how these gains vary across benchmarks and which individual answers change on held-out Trace instances.</p>
+<p>We train Qwen2.5-VL at two scales using reinforcement learning with verifiable rewards (RLVR) on 64,000 generated instances. Across 24 external benchmarks, the mean score increases by <strong>3.51 percentage points at 3B</strong> and <strong>4.06 points at 7B</strong>. We examine how these gains vary across benchmarks and which individual answers change on held-out Trace instances.</p>
 </div>
 <nav class="contents" aria-label="Contents"><div class="label">Contents</div>
 <a href="#how-trace-works">01 &nbsp; Generation and verification</a>
@@ -105,7 +105,7 @@ description: Explore visual reasoning tasks, replay their verification, and comp
 </section>
 <section id="external-benchmark-transfer">
 <div class="label">03 &nbsp; / &nbsp; External transfer</div>
-<h2>Where does training improve performance?</h2>
+<h2>Where does RLVR improve performance?</h2>
 <p>We compare the trained and base checkpoints on 24 external benchmarks. Each benchmark contributes equally to the overall mean. For each decoding seed, we subtract the same-scale base score from the trained score. We report the mean and sample standard deviation across seeds 42, 43 and 44.</p>
 <p>The 3B model improves on 21 of 24 benchmarks. The 7B model improves on all 24. On EvoChart the paired change ranges from −1.68 points at 3B to +7.84 at 7B. Both scales gain about 11 points on WeMath.</p>
 <figure class="panel">
