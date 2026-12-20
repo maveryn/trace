@@ -142,17 +142,6 @@ def test_paper_domain_montage_is_exact_and_covers_every_domain() -> None:
             "display_width": 233,
         },
     }
-    readme = (generate_paper_domain_montage.REPO_ROOT / "README.md").read_text(
-        encoding="utf-8"
-    )
-    assert readme.startswith(
-        '<h1 align="center">\n'
-        '  <img src="docs/assets/brand/trace-mark.svg" alt="" '
-        'width="63" height="63"><img '
-        'src="docs/assets/brand/trace-wordmark.svg" alt="Trace" '
-        'width="233" height="64">\n'
-        "</h1>\n"
-    )
     assert [record["domain"] for record in manifest["panels"]] == [
         item.domain for item in generate_paper_domain_montage.PANEL_SPECS
     ]

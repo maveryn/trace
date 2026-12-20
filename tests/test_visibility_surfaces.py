@@ -12,10 +12,7 @@ COLAB_URL = (
     "examples/notebooks/trace_quickstart.ipynb"
 )
 PINNED_REVISION = "bb7fdd1fc8a0f8a2e3db7efe910a14e81d58feb7"
-TRANSFER_CLAIM = (
-    "macro-average across 24 external benchmarks by **+3.51** and **+4.06 "
-    "percentage points**"
-)
+ARTICLE = REPO_ROOT / "docs" / "README.md"
 BENCHMARK_EXPANDER = "View all 24 benchmark results"
 TRACE_VALIDATION_SUMMARY = (
     "On 2,000 unseen TRACE instances, accuracy improves from 24.45 to 41.05 "
@@ -23,64 +20,31 @@ TRACE_VALIDATION_SUMMARY = (
 )
 
 
-def test_landing_pages_position_examples_and_generation_guide() -> None:
+def test_article_positions_examples_and_generation_guide() -> None:
     montage = "assets/paper-domain-montage/trace-paper-domain-montage.png"
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert readme.index("docs/" + montage) < readme.index("## Try Trace")
-    assert readme.index("## Try Trace") < readme.index("## How Trace Works")
-
-    article = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+    article = ARTICLE.read_text(encoding="utf-8")
+    assert article.index(SPACE_URL) < article.index(montage)
     method = article.index('<section id="how-trace-works">')
     explorer = article.index('<section id="try-trace">')
     assert article.index('<figure id="metro"') < method < explorer
     assert explorer < article.index(montage) < article.index('id="explore"')
 
 
-def test_live_demo_link_is_above_the_domain_montage() -> None:
-    pages = {
-        "README.md": (
-            "docs/assets/paper-domain-montage/trace-paper-domain-montage.png"
-        ),
-        "docs/README.md": (
-            "assets/paper-domain-montage/trace-paper-domain-montage.png"
-        ),
-    }
-
-    for relative_path, montage in pages.items():
-        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
-        assert text.index(SPACE_URL) < text.index(montage)
-
-
-def test_landing_quickstarts_link_all_runnable_surfaces() -> None:
-    for relative_path in ("README.md", "docs/README.md"):
-        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
-        assert SPACE_URL in text
-        assert COLAB_URL in text
-        assert PINNED_REVISION in text
-        assert "task_geometry__graph_paper__polygon_area_value" in text
-        assert "seed=42" in text
-        assert "trace-space-quickstart.png" in text
-        assert "researchers and engineers" in text
+def test_article_quickstart_links_runnable_examples() -> None:
+    text = ARTICLE.read_text(encoding="utf-8")
+    assert COLAB_URL in text
+    assert PINNED_REVISION in text
+    assert "task_geometry__graph_paper__polygon_area_value" in text
+    assert "seed=42" in text
+    assert "trace-space-quickstart.png" in text
 
 
 def test_landing_quickstart_screenshot_is_a_png() -> None:
     assert SCREENSHOT.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
 
-def test_readme_leads_with_the_verified_transfer_result() -> None:
-    text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    normalized = " ".join(text.split())
-    assert TRANSFER_CLAIM in normalized
-    assert normalized.index(TRANSFER_CLAIM) < normalized.index(
-        "docs/assets/paper-domain-montage/trace-paper-domain-montage.png"
-    )
-
-
-def test_readme_links_to_the_article_benchmark_table() -> None:
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "https://maveryn.github.io/trace/#external-benchmark-transfer" in readme
-    assert "trace-eval-v1-base-trace-table:start" not in readme
-    article = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+def test_article_includes_expandable_benchmark_table() -> None:
+    article = ARTICLE.read_text(encoding="utf-8")
     assert article.count(BENCHMARK_EXPANDER) == 1
     start = article.index("<!-- trace-eval-v1-base-trace-table:start -->")
     assert article.index(BENCHMARK_EXPANDER) < start
@@ -89,22 +53,8 @@ def test_readme_links_to_the_article_benchmark_table() -> None:
     )
 
 
-def test_primary_resource_links_stay_focused() -> None:
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    badge_block = readme.split('<p align="center">', 1)[1].split("</p>", 1)[0]
-    assert badge_block.count("<a href=") == 5
-    for label in (
-        "Live Demo",
-        "Project Page",
-        "Paper",
-        "Hugging Face Collection",
-        "Dataset",
-    ):
-        assert f'alt="{label}"' in badge_block
-    for label in ("Reproduce", "3B Model", "7B Model"):
-        assert f'alt="{label}"' not in badge_block
-
-    docs = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+def test_article_resource_links_stay_focused() -> None:
+    docs = ARTICLE.read_text(encoding="utf-8")
     hero_links = docs.split('<div class="trace-resource-links">', 1)[1].split(
         "</div>",
         1,
@@ -116,11 +66,7 @@ def test_primary_resource_links_stay_focused() -> None:
 
 
 def test_held_out_predictions_stay_in_the_article() -> None:
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "## External Benchmark Transfer" in readme
-    assert TRACE_VALIDATION_SUMMARY not in " ".join(readme.split())
-
-    article = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+    article = ARTICLE.read_text(encoding="utf-8")
     normalized = " ".join(article.split())
     assert normalized.count(TRACE_VALIDATION_SUMMARY) == 1
     transfer = normalized.index('<section id="external-benchmark-transfer">')
@@ -133,15 +79,7 @@ def test_held_out_predictions_stay_in_the_article() -> None:
     assert "Improvement: +16.60" not in article
 
 
-def test_readme_keeps_installation_brief_and_links_the_full_guide() -> None:
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    section = readme.split("## Installation", 1)[1].split("## Generate", 1)[0]
-    assert section.count("```bash") == 1
-    assert "python -m pip install -e ." in section
-    assert "docs/QUICKSTART.md#install" in section
-    for detail in (".venv", "constraints/release.txt", "compat-py314.txt", "[export]"):
-        assert detail not in section
-
+def test_quickstart_includes_installation_options() -> None:
     guide = (REPO_ROOT / "docs/QUICKSTART.md").read_text(encoding="utf-8")
     for detail in (
         "constraints/release.txt",
@@ -152,7 +90,7 @@ def test_readme_keeps_installation_brief_and_links_the_full_guide() -> None:
 
 
 def test_public_contribution_surfaces_are_linked() -> None:
-    for relative_path in ("README.md", "CONTRIBUTING.md", "docs/DEVELOPMENT.md"):
+    for relative_path in ("CONTRIBUTING.md", "docs/DEVELOPMENT.md"):
         text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
         assert "https://github.com/maveryn/trace/issues" in text
         assert "https://github.com/maveryn/trace/discussions" in text

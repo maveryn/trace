@@ -14,15 +14,15 @@
   <a href="https://huggingface.co/collections/maveryn/trace-6a604291b4be4ed6399b9f24"><img alt="Hugging Face Collection" src="docs/assets/badges/collection.svg"></a>
 </p>
 
-Trace lets researchers and engineers generate visual reasoning problems with
-verifiable answers. Choose from **1,000 task programs**, **277 scenes** and
-**11 domains**. Each example includes an image, a question, the answer,
-a visual annotation and a record of how the answer was computed.
+Trace is a taxonomy-guided environment for generating visual reasoning tasks
+with verifiable answers. It comprises **1,000 task programs** across **277 scene
+grammars** and **11 visual domains**. Each instance includes a rendered image,
+a question, a ground-truth answer, visual annotations, and a replayable
+execution trace.
 
-Reinforcement learning with verifiable rewards (RLVR) on 64,000 Trace instances
-improved Qwen2.5-VL-3B and 7B performance, raising the
-macro-average across 24 external benchmarks by **+3.51** and **+4.06 percentage
-points**, respectively.
+Reinforcement learning with verifiable rewards (RLVR) on **64,000 Trace instances**
+improves the macro-average across 24 external benchmarks by **3.51 percentage
+points** for Qwen2.5-VL-3B and **4.06 points** for Qwen2.5-VL-7B.
 
 [![Examples from all 11 visual domains](docs/assets/paper-domain-montage/trace-paper-domain-montage.png)](https://maveryn.github.io/trace/#try-trace)
 

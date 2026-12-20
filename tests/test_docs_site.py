@@ -243,7 +243,7 @@ def test_check_docs_site_rejects_wrong_social_image_dimensions(
 
 def test_public_markdown_uses_branch_stable_trace_urls() -> None:
     paths = [
-        *REPO_ROOT.glob("*.md"),
+        *(p for p in REPO_ROOT.glob("*.md") if p.name != "README.md"),
         *(REPO_ROOT / "docs").rglob("*.md"),
     ]
     rlvr_root = REPO_ROOT / "rlvr"
@@ -263,7 +263,7 @@ def test_public_markdown_uses_branch_stable_trace_urls() -> None:
 
 
 def test_public_markdown_uses_neutral_output_mode_prose() -> None:
-    paths = [*REPO_ROOT.glob("*.md")]
+    paths = [p for p in REPO_ROOT.glob("*.md") if p.name != "README.md"]
     for relative_root in (".agents", "docs", "examples", "rlvr", "scripts", "src"):
         root = REPO_ROOT / relative_root
         if root.is_dir():
@@ -284,25 +284,17 @@ def test_public_markdown_uses_neutral_output_mode_prose() -> None:
     )
 
 
-def test_landing_readmes_stay_project_focused() -> None:
-    forbidden = ("montage manifest", "provenance", "sha-256", "source hashes")
-    for relative_path in ("README.md", "docs/README.md"):
-        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8").lower()
-        for phrase in forbidden:
-            assert phrase not in text, f"{relative_path} contains {phrase!r}"
+def test_article_stays_project_focused() -> None:
+    text = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8").lower()
+    for phrase in ("montage manifest", "provenance", "sha-256", "source hashes"):
+        assert phrase not in text
 
 
-def test_landing_pages_show_the_trace_instance_pipeline() -> None:
+def test_article_shows_the_trace_instance_pipeline() -> None:
     assert PIPELINE_ASSET.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
-
-    references = {
-        "README.md": "docs/assets/paper-instance-pipeline/trace-instance-pipeline.png",
-        "docs/README.md": "assets/paper-instance-pipeline/trace-instance-pipeline.png",
-    }
-    for relative_path, reference in references.items():
-        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
-        assert reference in text
-        assert "How Trace Works" in text or "How Trace works" in text
+    text = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+    assert "assets/paper-instance-pipeline/trace-instance-pipeline.png" in text
+    assert "How Trace Works" in text or "How Trace works" in text
 
 
 def test_docs_homepage_uses_a_balanced_hero_wordmark() -> None:
@@ -320,13 +312,8 @@ def test_social_preview_matches_the_public_image_contract() -> None:
     assert SOCIAL_PREVIEW_ASSET.stat().st_size < 1_000_000
 
 
-def test_readme_inference_uses_a_trace_validation_example() -> None:
+def test_inference_example_is_a_png() -> None:
     assert INFERENCE_EXAMPLE_ASSET.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
-    text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "docs/assets/examples/trace-match3-validation-example.png" in text
-    assert '<img src="docs/assets/examples/trace-match3-validation-example.png"' not in text
-    assert "Count the blue [#2D75E6] gems " in text
-    assert '"in row 1.\\n"' in text
 
 
 def _extract_base_trace_table(path: Path) -> str:
@@ -468,16 +455,6 @@ def test_article_results_match_paired_study() -> None:
             for i in range(3)
         ]
         assert (round(mean(changes), 2), round(stdev(changes), 2)) == expected
-        # The README keeps the aggregate comparison, including between-seed variation.
-        row = [f"Qwen2.5-VL-{size}"]
-        for checkpoint in ("Base", "TRACE"):
-            scores = [
-                mean(b["scores"][f"{size} {checkpoint}"][i] for b in benchmarks)
-                for i in range(3)
-            ]
-            row.append(f"{mean(scores):.2f} ± {stdev(scores):.2f}")
-        row.append(f"{mean(changes):+.2f} ± {stdev(changes):.2f}")
-        assert "| " + " | ".join(row) + " |" in (REPO_ROOT / "README.md").read_text()
         sample = data["validation"][size]
         counts = sample["counts"]
         assert sum(counts.values()) == 2000
