@@ -5,7 +5,12 @@
 Trace generates deterministic, grounded visual-reasoning tasks for verifiable
 post-training. Each example includes an image, prompt, typed answer,
 image-space annotation, verifier metadata, and execution trace. The registry
-contains 1,000 tasks across 277 scenes and 11 visual domains.
+on this development branch contains 1,004 tasks across 277 scenes and 11 visual domains.
+
+The [paper release](https://github.com/maveryn/trace/tree/main) covers 1,000 tasks.
+This branch adds two chart tasks (candlesticks and waterfalls) and two game
+tasks (2048 and Tetris). It also hosts the [tool-calling](experiments/trace-tool/)
+and [certificate](experiments/certificates/) experiments.
 
 <p align="center">
   <a href="https://maveryn.github.io/trace/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-14324a?style=for-the-badge"></a>
@@ -248,7 +253,8 @@ the metadata execution trace used by the verifier.
 ## Build the Dataset
 
 The included dataset configuration generates 64 training examples and two
-validation examples for each of the 1,000 tasks. Install the export
+validation examples for each of the 1,004 development tasks. The development
+export contains 64,256 training and 2,008 validation rows. Install the export
 dependencies, inspect the build plan, and generate the dataset:
 
 ```bash

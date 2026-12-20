@@ -50,13 +50,13 @@ from trace_tasks.core.taxonomy import resolve_task_taxonomy
 from trace_tasks.core.type_registry import DEFAULT_REGISTRY_PATH, load_type_registry
 from trace_tasks.tasks.registry import list_default_task_ids
 
-RECIPE_ID = "trace_rlvr_all1000_iid_v1"
+RECIPE_ID = "trace_dev_all1004_iid_v1"
 RECIPE_SCHEMA_VERSION = "trace-release-dataset-recipe-v1"
 SPLIT_MANIFEST_SCHEMA_VERSION = "trace-release-dataset-split-v1"
 RELEASE_MANIFEST_SCHEMA_VERSION = "trace-release-dataset-manifest-v1"
 EXPECTED_TASK_COUNT = 1_004
 EXPECTED_TASK_IDS_SHA256 = (
-    "a48247f0f7e52c66dcb14cc7cfdfb961ab24ef90255b7faaaad1039625d556ab"
+    "2859b4c7ed4d8d76caeece91e0a93d063c992b149b57e4be2e33ad8ae5097816"
 )
 MAX_EMBEDDED_IMAGE_PIXELS = 1_280_000
 ROW_ORDER_SEED = 20_260_711
@@ -67,7 +67,7 @@ RELEASE_MANIFEST_NAME = "release_manifest.json"
 HISTORICAL_DATASET_REPOSITORY = "maveryn/trace"
 HISTORICAL_DATASET_REVISION = "e317b746b258630682367cc6a9d87dedd195113c"
 REBUILD_RELATION = (
-    "fresh_public_semantic_rebuild_of_frozen_recipe; "
+    "development_extension_with_four_additional_tasks; "
     "not_byte_or_instance_id_identical_to_historical_paper_training_artifact"
 )
 IMAGE_INTEGRITY_THREAT_MODEL = (
@@ -177,7 +177,7 @@ DROPPED_EXPORT_COLUMNS = [
 
 @dataclass(frozen=True)
 class SplitRecipe:
-    """One immutable split in the paper-release dataset recipe."""
+    """One immutable split in the development dataset recipe."""
 
     role: str
     dataset_name: str
@@ -235,7 +235,7 @@ class SplitInspection:
 SPLIT_RECIPES = (
     SplitRecipe(
         role="train",
-        dataset_name="trace_rlvr_train_64000_all1000_seed42",
+        dataset_name="trace_dev_train_64256_all1004_seed42",
         seed=42,
         samples_per_task=64,
         shard_count=16,
@@ -244,7 +244,7 @@ SPLIT_RECIPES = (
     ),
     SplitRecipe(
         role="validation_iid",
-        dataset_name="trace_rlvr_validation_iid_2000_all1000_seed1042",
+        dataset_name="trace_dev_validation_iid_2008_all1004_seed1042",
         seed=1_042,
         samples_per_task=2,
         shard_count=1,

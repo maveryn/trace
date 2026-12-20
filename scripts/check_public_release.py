@@ -34,7 +34,7 @@ EXPECTED_DEFAULT_TASK_COUNT = 1_004
 EXPECTED_REGISTERED_TASK_COUNT = 1_004
 EXPECTED_SCENE_COUNT = 277
 EXPECTED_RELEASE_TASK_IDS_SHA256 = (
-    "a48247f0f7e52c66dcb14cc7cfdfb961ab24ef90255b7faaaad1039625d556ab"
+    "2859b4c7ed4d8d76caeece91e0a93d063c992b149b57e4be2e33ad8ae5097816"
 )
 HISTORICAL_DATASET_REVISION = "e317b746b258630682367cc6a9d87dedd195113c"
 EXPECTED_RELEASE_VIEWER_COLUMNS = [
@@ -387,7 +387,7 @@ def _expected_release_recipe_contract() -> dict[str, object]:
 
     expected_splits = [
         {
-            "dataset_name": "trace_rlvr_train_64000_all1000_seed42",
+            "dataset_name": "trace_dev_train_64256_all1004_seed42",
             "generation_seed": 42,
             "required_sidecars": EXPECTED_RELEASE_SIDECARS,
             "role": "train",
@@ -396,14 +396,14 @@ def _expected_release_recipe_contract() -> dict[str, object]:
             "samples_per_task": 64,
             "shard_count": 16,
             "shard_paths": [
-                "data/train/trace_rlvr_train_64000_all1000_seed42-"
+                "data/train/trace_dev_train_64256_all1004_seed42-"
                 f"{index:05d}-of-00016.parquet"
                 for index in range(16)
             ],
             "task_count": EXPECTED_DEFAULT_TASK_COUNT,
         },
         {
-            "dataset_name": "trace_rlvr_validation_iid_2000_all1000_seed1042",
+            "dataset_name": "trace_dev_validation_iid_2008_all1004_seed1042",
             "generation_seed": 1_042,
             "required_sidecars": EXPECTED_RELEASE_SIDECARS,
             "role": "validation_iid",
@@ -413,7 +413,7 @@ def _expected_release_recipe_contract() -> dict[str, object]:
             "shard_count": 1,
             "shard_paths": [
                 "data/validation/"
-                "trace_rlvr_validation_iid_2000_all1000_seed1042.parquet"
+                "trace_dev_validation_iid_2008_all1004_seed1042.parquet"
             ],
             "task_count": EXPECTED_DEFAULT_TASK_COUNT,
         },
@@ -437,11 +437,11 @@ def _expected_release_recipe_contract() -> dict[str, object]:
             "instance_id_identity_expected": False,
             "kind": "fresh_public_semantic_rebuild",
             "relation_to_historical_artifact": (
-                "fresh_public_semantic_rebuild_of_frozen_recipe; "
+                "development_extension_with_four_additional_tasks; "
                 "not_byte_or_instance_id_identical_to_historical_paper_training_artifact"
             ),
         },
-        "recipe": "trace_rlvr_all1000_iid_v1",
+        "recipe": "trace_dev_all1004_iid_v1",
         "row_order": "deterministic_shuffle",
         "row_order_seed": 20_260_711,
         "schema_version": "trace-release-dataset-recipe-v1",
