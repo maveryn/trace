@@ -94,6 +94,7 @@ include = ["trace_tasks*"]
 trace_tasks = [
     "configs/*.json",
     "resources/**/*",
+    "experimental/resources/**/*",
     "review/app/templates/*.html",
     "review/app/static/*",
 ]

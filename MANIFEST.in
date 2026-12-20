@@ -14,6 +14,7 @@ graft examples
 graft scripts
 recursive-include src/trace_tasks/configs *.json
 graft src/trace_tasks/resources
+graft src/trace_tasks/experimental/resources
 graft src/trace_tasks/review/app/templates
 graft src/trace_tasks/review/app/static
 global-exclude __pycache__ *.py[cod]
