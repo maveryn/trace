@@ -95,6 +95,7 @@ trace_tasks = [
     "configs/*.json",
     "resources/**/*",
     "experimental/resources/**/*",
+    "experimental/certificates/ADAPTER_INTERFACE.md",
     "review/app/templates/*.html",
     "review/app/static/*",
 ]
