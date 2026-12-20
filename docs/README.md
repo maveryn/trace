@@ -13,8 +13,7 @@ hide:
 # Trace: A Taxonomy-Guided Environment for Multidomain Visual Reasoning
 
 <p class="trace-hero__byline">
-  <strong>Md Tanvirul Alam</strong><br>
-  Rochester Institute of Technology · Rochester, NY, USA
+  <strong>Md Tanvirul Alam</strong>
 </p>
 
 <p class="trace-hero__summary">
