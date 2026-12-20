@@ -76,17 +76,18 @@ def test_readme_leads_with_the_verified_transfer_result() -> None:
     )
 
 
-def test_landing_pages_collapse_the_full_benchmark_table() -> None:
-    for relative_path in ("README.md", "docs/README.md"):
-        text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
-        assert text.count(BENCHMARK_EXPANDER) == 1
-        assert text.index(BENCHMARK_EXPANDER) < text.index(
-            "<!-- trace-eval-v1-base-trace-table:start -->"
-        )
-        assert text.index("<!-- trace-eval-v1-base-trace-table:end -->") < text.index(
-            "</details>",
-            text.index("<!-- trace-eval-v1-base-trace-table:end -->"),
-        )
+def test_readme_links_to_the_article_benchmark_table() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "https://maveryn.github.io/trace/#external-benchmark-transfer" in readme
+    assert "https://maveryn.github.io/trace/#predictions" in readme
+    assert "trace-eval-v1-base-trace-table:start" not in readme
+    article = (REPO_ROOT / "docs/README.md").read_text(encoding="utf-8")
+    assert article.count(BENCHMARK_EXPANDER) == 1
+    start = article.index("<!-- trace-eval-v1-base-trace-table:start -->")
+    assert article.index(BENCHMARK_EXPANDER) < start
+    assert article.index("<!-- trace-eval-v1-base-trace-table:end -->") < article.index(
+        "</details>", start
+    )
 
 
 def test_primary_resource_links_stay_focused() -> None:
@@ -126,10 +127,11 @@ def test_landing_pages_separate_external_transfer_from_trace_validation() -> Non
         assert "## TRACE Validation" not in text
         assert "## TRACE validation" not in text
         assert normalized.count(TRACE_VALIDATION_SUMMARY) == 1
-        assert text.index(transfer_heading) < text.index(
-            "<!-- trace-eval-v1-base-trace-table:start -->"
-        )
+        assert normalized.index(transfer_heading) < normalized.index(TRACE_VALIDATION_SUMMARY)
         if relative_path == "docs/README.md":
+            assert text.index(transfer_heading) < text.index(
+                "<!-- trace-eval-v1-base-trace-table:start -->"
+            )
             assert normalized.index(transfer_heading) < normalized.index(
                 '<section id="predictions">'
             ) < normalized.index(TRACE_VALIDATION_SUMMARY)

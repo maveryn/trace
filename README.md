@@ -2,14 +2,10 @@
   <img src="docs/assets/brand/trace-mark.svg" alt="" width="63" height="63"><img src="docs/assets/brand/trace-wordmark.svg" alt="Trace" width="233" height="64">
 </h1>
 
-Trace generates deterministic, grounded visual-reasoning tasks for verifiable
-post-training. Each example includes an image, prompt, typed answer,
-image-space annotation, verifier metadata, and execution trace. The registry
-contains 1,000 tasks across 277 scenes and 11 visual domains.
-
-Training Qwen2.5-VL-3B and 7B on 64,000 Trace instances improved the
-macro-average across 24 external benchmarks by **+3.51** and **+4.06 percentage
-points**, respectively. [See the transfer results](#external-benchmark-transfer).
+<div align="center">
+  <strong>A Taxonomy-Guided Environment for Multidomain Visual Reasoning</strong><br>
+  Md Tanvirul Alam
+</div>
 
 <p align="center">
   <a href="https://huggingface.co/spaces/maveryn/trace"><img alt="Live Demo" src="https://img.shields.io/badge/HuggingFace-Live_Demo-2563eb?style=for-the-badge"></a>
@@ -19,27 +15,34 @@ points**, respectively. [See the transfer results](#external-benchmark-transfer)
   <a href="https://huggingface.co/datasets/maveryn/trace"><img alt="Dataset" src="https://img.shields.io/badge/HuggingFace-Dataset-f59e0b?style=for-the-badge"></a>
 </p>
 
-![Trace examples across charts, games, geometry, graphs, icons, illustrations, pages, physics, puzzles, symbolic reasoning, and 3D scenes](docs/assets/paper-domain-montage/trace-paper-domain-montage.png)
+Trace lets researchers and engineers generate visual reasoning problems with
+verifiable answers. Choose from **1,000 task programs**, **277 scenes** and
+**11 domains**. Each example includes an image, a question, the answer,
+a visual annotation and a record of how the answer was computed.
+
+Training Qwen2.5-VL-3B and 7B on 64,000 Trace instances improved the
+macro-average across 24 external benchmarks by **+3.51** and **+4.06 percentage
+points**, respectively.
+
+[![Examples from all 11 visual domains](docs/assets/paper-domain-montage/trace-paper-domain-montage.png)](https://maveryn.github.io/trace/#try-trace)
 
 ## Try Trace
 
-<p align="center">
-  <a href="https://huggingface.co/spaces/maveryn/trace"><img alt="Open Trace Space" src="https://img.shields.io/badge/Open-Trace_Space-2563eb?style=for-the-badge"></a>
-  <a href="https://colab.research.google.com/github/maveryn/trace/blob/main/examples/notebooks/trace_quickstart.ipynb"><img alt="Open in Colab" src="https://img.shields.io/badge/Open_in-Colab-f9ab00?style=for-the-badge"></a>
-</p>
+- [Inspect a generated puzzle](https://maveryn.github.io/trace/#try-trace) and reveal its answer, annotation and reward.
+- [Browse all 1,000 tasks](https://maveryn.github.io/trace/#catalog) by domain, operation or answer type.
+- [Generate a new example](https://huggingface.co/spaces/maveryn/trace) with a custom seed, or [open the notebook](https://colab.research.google.com/github/maveryn/trace/blob/main/examples/notebooks/trace_quickstart.ipynb).
 
-Trace is for researchers and engineers building verifiable VLM post-training,
-synthetic-data, and evaluation pipelines.
-
-Explore all 1,000 tasks in the browser, including their deterministic images,
-prompts, typed supervision, reward contracts, annotation overlays, and public
-execution traces. Or generate the default example locally from the exact
-revision used by the demo:
+## Installation
 
 ```bash
-python -m pip install \
-  "trace-tasks @ git+https://github.com/maveryn/trace.git@bb7fdd1fc8a0f8a2e3db7efe910a14e81d58feb7"
+git clone https://github.com/maveryn/trace.git
+cd trace
+python -m pip install -e .
 ```
+
+See the [installation guide](docs/QUICKSTART.md#install) for pinned dependencies and optional export support.
+
+## Generate
 
 ```python
 from trace_tasks import generate_task
@@ -55,100 +58,43 @@ print(sample.answer_gt.to_dict())
 print(sample.annotation_gt.to_dict())
 ```
 
-![The Trace Space showing a generated task, its public annotation overlay, prompt, and deterministic selectors](docs/assets/examples/trace-space-quickstart.png)
-
-## How Trace Works
-
-Trace organizes visual reasoning as `domain → scene grammar → task program`.
-A deterministic seed instantiates semantic scene state, and the selected task
-program executes over that state to derive a unique typed answer and verifier
-state. The image and prompt are then rendered from the same underlying state.
-
-![A four-stage Trace instance pipeline showing semantic scene state, task execution, validation, and the final RLVR record](docs/assets/paper-instance-pipeline/trace-instance-pipeline.png)
-
-This shared-state design keeps generation, supervision, and verification
-aligned. Each finalized record contains the rendered problem, exact scoring
-contract, image-space annotation, and an execution-trace reference for
-inspection and replay.
-
-## External Benchmark Transfer
-
-Qwen2.5-VL models trained on 64,000 Trace instances improve the unweighted
-macro-average across 24 external benchmarks at both evaluated model scales.
-
-| Model scale | Base | TRACE | Paired change |
-| --- | ---: | ---: | ---: |
-| Qwen2.5-VL-3B | 39.34 ± 0.63 | 42.85 ± 0.39 | +3.51 ± 0.25 |
-| Qwen2.5-VL-7B | 47.93 ± 0.30 | 51.99 ± 0.17 | +4.06 ± 0.41 |
-
-Values are mean ± sample standard deviation across decoding seeds 42, 43, and
-44. Paired changes compare matched benchmark and seed results.
-
-On 2,000 unseen TRACE instances, accuracy improves from 24.45 to 41.05 at 3B
-and from 34.25 to 51.55 at 7B.
-
-### Base versus TRACE by benchmark
-
-The table reports all 24 external benchmarks for the matched 3B and 7B
-comparisons. Parenthesized values are mean seed-paired TRACE-minus-Base changes
-in percentage points.
-
 <details>
-<summary><strong>View all 24 benchmark results</strong></summary>
+<summary>Match the public demo version</summary>
 
-<!-- trace-eval-v1-base-trace-table:start -->
-| Benchmark | 3B Base | 3B TRACE (Δ) | 7B Base | 7B TRACE (Δ) |
-| --- | ---: | ---: | ---: | ---: |
-| **Charts & Tables** |  |  |  |  |
-| ChartQAPro | 31.57 ± 0.66 | 31.43 ± 1.33 (-0.14) | 45.81 ± 0.24 | 48.05 ± 0.40 (+2.24) |
-| CharXivReason | 28.90 ± 1.11 | 34.67 ± 1.47 (+5.77) | 39.73 ± 1.17 | 47.13 ± 0.35 (+7.40) |
-| TableVQABench | 69.27 ± 0.91 | 71.99 ± 0.28 (+2.72) | 75.20 ± 0.90 | 78.31 ± 0.17 (+3.11) |
-| EvoChart | 48.51 ± 0.45 | 46.83 ± 1.36 (-1.68) | 57.07 ± 0.72 | 64.91 ± 0.05 (+7.84) |
-| **Visual Math** |  |  |  |  |
-| MathVision | 19.25 ± 0.65 | 25.35 ± 0.86 (+6.10) | 24.81 ± 0.75 | 27.42 ± 0.62 (+2.61) |
-| MathVista | 58.13 ± 3.74 | 64.43 ± 2.12 (+6.30) | 68.67 ± 0.40 | 73.37 ± 0.45 (+4.70) |
-| MathVerse | 33.59 ± 1.95 | 40.02 ± 1.52 (+6.43) | 43.44 ± 0.92 | 47.76 ± 0.51 (+4.31) |
-| WeMath | 17.87 ± 1.24 | 28.82 ± 0.40 (+10.95) | 35.20 ± 2.92 | 46.16 ± 1.32 (+10.96) |
-| **Science & General** |  |  |  |  |
-| PhyX mini MC | 32.80 ± 9.96 | 37.47 ± 5.58 (+4.67) | 40.97 ± 3.57 | 48.70 ± 0.82 (+7.73) |
-| MMMU-ProVis | 26.59 ± 0.32 | 31.16 ± 1.20 (+4.57) | 35.70 ± 0.39 | 39.36 ± 0.71 (+3.66) |
-| RealWorldQA | 60.35 ± 0.42 | 62.14 ± 1.18 (+1.79) | 65.45 ± 0.87 | 68.50 ± 0.68 (+3.05) |
-| MMStar | 52.27 ± 0.52 | 55.24 ± 1.02 (+2.98) | 61.89 ± 0.87 | 65.64 ± 0.34 (+3.76) |
-| **Spatial Reasoning** |  |  |  |  |
-| EmbSpatial | 59.07 ± 1.04 | 60.88 ± 1.13 (+1.81) | 69.42 ± 0.90 | 70.95 ± 0.69 (+1.53) |
-| SpatialVizBench COT | 30.08 ± 1.22 | 31.84 ± 1.52 (+1.75) | 35.14 ± 0.10 | 35.68 ± 0.34 (+0.54) |
-| CV-Bench 3D | 58.67 ± 8.32 | 66.97 ± 3.68 (+8.31) | 76.25 ± 1.96 | 81.00 ± 0.43 (+4.75) |
-| ERQA | 35.33 ± 0.80 | 36.42 ± 0.52 (+1.08) | 39.00 ± 1.56 | 41.17 ± 1.28 (+2.17) |
-| **Perception & Counting** |  |  |  |  |
-| BLINK | 44.52 ± 2.10 | 47.13 ± 0.70 (+2.61) | 53.31 ± 1.23 | 56.57 ± 0.73 (+3.26) |
-| CountBenchQA | 65.43 ± 1.59 | 68.65 ± 0.83 (+3.22) | 82.14 ± 1.48 | 84.80 ± 1.44 (+2.67) |
-| CountQA | 14.88 ± 1.80 | 15.64 ± 0.57 (+0.76) | 19.59 ± 1.17 | 22.51 ± 0.91 (+2.92) |
-| TreeBench | 39.26 ± 1.96 | 38.60 ± 1.17 (-0.66) | 38.02 ± 1.37 | 40.25 ± 2.11 (+2.22) |
-| **Puzzles & Logic** |  |  |  |  |
-| PuzzleVQA | 32.55 ± 1.21 | 39.13 ± 1.13 (+6.58) | 44.57 ± 0.64 | 50.02 ± 0.50 (+5.45) |
-| VisualPuzzles | 26.20 ± 2.74 | 28.51 ± 0.70 (+2.31) | 31.08 ± 0.15 | 34.02 ± 0.77 (+2.94) |
-| LogicVista | 36.47 ± 1.25 | 40.12 ± 1.71 (+3.65) | 42.65 ± 2.24 | 47.35 ± 0.68 (+4.70) |
-| MME-Reasoning | 22.62 ± 1.81 | 25.06 ± 1.53 (+2.44) | 25.17 ± 1.18 | 28.03 ± 0.89 (+2.86) |
-<!-- trace-eval-v1-base-trace-table:end -->
+Install the revision used by the [hosted demo](https://huggingface.co/spaces/maveryn/trace)
+in a clean environment. [Preview the interface](docs/assets/examples/trace-space-quickstart.png).
+
+```bash
+python -m pip install \
+  "trace-tasks @ git+https://github.com/maveryn/trace.git@bb7fdd1fc8a0f8a2e3db7efe910a14e81d58feb7"
+```
 
 </details>
 
-The [research page](docs/research/README.md#external-benchmark-results) includes
-the full eight-model comparison. Machine-readable per-seed scores are available
-in [`results.json`](https://github.com/maveryn/trace/blob/rlvr/rlvr/evaluation/trace_eval/results.json).
+## How Trace Works
 
-## Released Models
+A task program runs on the scene state that produces the image. For the
+polygon example, the program computes the area from the vertices and records
+their image coordinates as the annotation.
 
-The [Trace collection](https://huggingface.co/collections/maveryn/trace-6a604291b4be4ed6399b9f24)
-groups the interactive Space, dataset, checkpoints, paper, and evaluation
-artifacts in one place.
+[Generation pipeline](docs/assets/paper-instance-pipeline/trace-instance-pipeline.png) · [Verifier API](docs/VERIFIERS.md) · [Dataset export](docs/QUICKSTART.md#export-jsonl-for-rlvr)
+
+## External Benchmark Transfer
+
+[Compare all 24 benchmarks](https://maveryn.github.io/trace/#external-benchmark-transfer) by model, category and decoding seed.
+
+On 2,000 unseen TRACE instances, accuracy improves from 24.45 to 41.05 at 3B
+and from 34.25 to 51.55 at 7B. [Inspect paired predictions](https://maveryn.github.io/trace/#predictions) to see where training helped or hurt.
+
+## Released models
 
 | Released checkpoint | Base model |
 | --- | --- |
 | [TRACE Qwen2.5-VL-3B](https://huggingface.co/maveryn/trace-qwen2.5-vl-3b) | [`Qwen2.5-VL-3B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct) |
 | [TRACE Qwen2.5-VL-7B](https://huggingface.co/maveryn/trace-qwen2.5-vl-7b) | [`Qwen2.5-VL-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) |
 
-Load the 3B checkpoint with Transformers:
+<details>
+<summary>Run the 3B checkpoint on a validation image</summary>
 
 ```python
 from transformers import pipeline
@@ -183,121 +129,16 @@ result = generate(text=messages, max_new_tokens=128, return_full_text=False)
 print(result[0]["generated_text"])
 ```
 
-## Reproduce
+</details>
 
-Follow the [paper-results reproduction guide](docs/research/REPRODUCING_RESULTS.md)
-for training, evaluation, progress reporting, and validation.
+## Documentation and reproduction
 
-## Installation
-
-```bash
-git clone https://github.com/maveryn/trace.git
-cd trace
-python -m pip install -e .
-```
-
-See the [installation documentation](docs/QUICKSTART.md#install) for
-reproducibility constraints, export dependencies, and Python 3.14
-compatibility.
-
-## Generate
-
-List registered tasks:
-
-```bash
-trace-list
-trace-list --domain charts
-```
-
-Generate one deterministic sample:
-
-```bash
-trace-generate \
-  --task task_geometry__graph_paper__polygon_area_value \
-  --samples-per-task 1 \
-  --seed 42 \
-  --output trace-output
-```
-
-Generate from a configuration file:
-
-```bash
-trace-generate --config examples/configs/minimal_build.yaml
-```
-
-The output contains generated images, `train_instances.jsonl`, validation
-reports, and compressed execution-trace sidecars.
-
-Validate or export the generated dataset:
-
-```bash
-trace-validate trace-output/datasets/<dataset-id>
-trace-export trace-output/datasets/<dataset-id> \
-  --output trace-train.jsonl \
-  --format jsonl \
-  --prompt-variant answer
-```
-
-More examples are available in [examples/](examples/README.md).
-
-## Python API
-
-```python
-from trace_tasks import generate_task
-
-sample = generate_task(
-    "task_geometry__graph_paper__polygon_area_value",
-    seed=42,
-    params={"scene_variant": "triangle"},
-)
-sample.image.save("sample.png")
-print(sample.prompt)
-print(sample.answer_gt.to_dict())
-print(sample.annotation_gt.to_dict())
-```
-
-Generation is deterministic for a fixed task id, seed, parameters, and
-package version. Every finalized instance includes a `trace_ref` linking it to
-the metadata execution trace used by the verifier.
-
-## Build the Dataset
-
-The included dataset configuration generates 64 training examples and two
-validation examples for each of the 1,000 tasks. Install the export
-dependencies, inspect the build plan, and generate the dataset:
-
-```bash
-python -m pip install -c constraints/release.txt -e ".[export]"
-python scripts/build_release_dataset.py --dry-run
-python scripts/build_release_dataset.py
-```
-
-The builder writes the training split, validation split, and execution traces
-under `release-dataset/`. Verify a completed build with:
-
-```bash
-python scripts/build_release_dataset.py --verify \
-  --output-dir release-dataset
-```
-
-The TRACE training dataset is available at
-[`maveryn/trace`](https://huggingface.co/datasets/maveryn/trace).
-
-## Branches
-
-- [`main`](https://github.com/maveryn/trace/tree/main) contains task generation,
-  verifiers, resources, and dataset export.
-- [`dev`](https://github.com/maveryn/trace/tree/dev) contains contributor review
-  tools, development guides, and repo-local Codex skills.
-- [`rlvr`](https://github.com/maveryn/trace/tree/rlvr) contains Qwen2.5-VL 3B/7B
-  training, TRACE validation, and the 24-benchmark `trace_eval_v1` workflow.
-
-## Documentation
-
-Browse the [published documentation](https://maveryn.github.io/trace/) for the
-data contract, taxonomy, prompt system, verifiers, task authoring, resources,
-and validation workflows. The Markdown source starts at
-[docs/README.md](docs/README.md).
+| Goal | Start here |
+| --- | --- |
+| Generate, validate and export data | [Quickstart](https://maveryn.github.io/trace/QUICKSTART/) · [Python examples](examples/) |
+| Train models and reproduce the paper | [Reproduction guide](docs/research/REPRODUCING_RESULTS.md) · [Training code](https://github.com/maveryn/trace/tree/rlvr/rlvr) |
+| Inspect raw evaluation records | [Evaluation archive](https://huggingface.co/datasets/maveryn/trace-eval-runs) |
+| Extend Trace | [Developer guide](docs/DEVELOPMENT.md) · [Development branch](https://github.com/maveryn/trace/tree/dev) |
 
 ## Citation
 
@@ -315,29 +156,10 @@ If you use Trace, please cite:
 }
 ```
 
-## Acknowledgements
+## Contributing and licensing
 
-The released checkpoints build on
-[Qwen2.5-VL](https://huggingface.co/collections/Qwen/qwen25-vl-6795ffac22b334a837c0f9a5)
-and [EasyR1](https://github.com/hiyouga/EasyR1). External evaluation builds on
-[VLMEvalKit](https://github.com/open-compass/VLMEvalKit), and bundled resource
-attributions are listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [issues](https://github.com/maveryn/trace/issues)
+and [discussions](https://github.com/maveryn/trace/discussions).
 
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, review, and pull
-request guidance. Browse [open issues](https://github.com/maveryn/trace/issues)
-for scoped work, or use
-[Discussions](https://github.com/maveryn/trace/discussions) for questions,
-integration ideas, and reproduction reports.
-
-## Licensing
-
-Trace source code, templates, and documentation use the
-[Apache-2.0 license](LICENSE). Third-party asset licenses are listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The
-[Trace dataset](https://huggingface.co/datasets/maveryn/trace) uses
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Model, evaluation, and paper license boundaries are summarized on the
-[research page](docs/research/README.md#licensing).
+The [code](LICENSE) uses Apache 2.0 and the [dataset](https://huggingface.co/datasets/maveryn/trace)
+uses CC BY 4.0. See [third-party notices](THIRD_PARTY_NOTICES.md) and [model and evaluation terms](docs/research/README.md#licensing).

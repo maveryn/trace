@@ -23,7 +23,6 @@ ANSWER_ONLY_PROSE_RE = re.compile(r"\banswer(?:-|\s+)only\b", re.IGNORECASE)
 RESEARCH_RESULTS_START = "<!-- trace-eval-v1-base-trace-table:start -->"
 RESEARCH_RESULTS_END = "<!-- trace-eval-v1-base-trace-table:end -->"
 RESULT_TABLE_PATHS = (
-    REPO_ROOT / "README.md",
     REPO_ROOT / "docs/README.md",
     REPO_ROOT / "docs/research/README.md",
 )
