@@ -186,7 +186,7 @@ def test_space_card_and_runtime_are_pinned_for_public_cpu_deployment() -> None:
     metadata = yaml.safe_load(match.group(1))
 
     assert metadata["sdk"] == "gradio"
-    assert metadata["sdk_version"] == "6.20.0"
+    assert metadata["sdk_version"] == "6.34.0"
     assert metadata["python_version"] == "3.12"
     assert metadata["app_file"] == "app.py"
     assert metadata["suggested_hardware"] == "cpu-basic"
@@ -231,10 +231,17 @@ def test_space_card_and_runtime_are_pinned_for_public_cpu_deployment() -> None:
         for line in requirements.splitlines()
         if "==" in line
     ]
-    assert len(space_pins) == 17
+    # The Space runs a separate rendering stack. The paper release keeps its
+    # frozen versions for reproducing the published examples.
+    space_constraints = {
+        **release_constraints,
+        "pillow": "Pillow==13.0.0",
+        "cairosvg": "CairoSVG==2.9.1",
+    }
+    assert len(space_pins) == len(set(space_pins)) == 17
     for requirement in space_pins:
         package = requirement.split("==", 1)[0].lower()
-        assert release_constraints[package] == requirement
+        assert space_constraints[package] == requirement
     assert (SPACE_ROOT / "packages.txt").read_text(encoding="utf-8").strip() == (
         "libcairo2"
     )
