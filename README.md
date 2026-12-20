@@ -149,10 +149,6 @@ print(result[0]["generated_text"])
 | Inspect raw evaluation records | [Evaluation archive](https://huggingface.co/datasets/maveryn/trace-eval-runs) |
 | Extend Trace | [Developer guide](docs/DEVELOPMENT.md) · [Development branch](https://github.com/maveryn/trace/tree/dev) |
 
-## Citation
-
-See [CITATION.cff](CITATION.cff) for citation metadata and [arXiv](https://arxiv.org/abs/2607.19790) for the paper and BibTeX.
-
 ## Contributing and licensing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [issues](https://github.com/maveryn/trace/issues)
@@ -160,3 +156,19 @@ and [discussions](https://github.com/maveryn/trace/discussions).
 
 The [code](LICENSE) uses Apache 2.0 and the [dataset](https://huggingface.co/datasets/maveryn/trace)
 uses CC BY 4.0. See [third-party notices](THIRD_PARTY_NOTICES.md) and [model and evaluation terms](docs/research/README.md#licensing).
+
+## Citation
+
+If you use Trace in your research, please cite the paper.
+
+```bibtex
+@article{alam2026trace,
+  title = {Trace: A Taxonomy-Guided Environment for Multidomain Visual Reasoning},
+  author = {Alam, Md Tanvirul},
+  journal = {arXiv preprint arXiv:2607.19790},
+  year = {2026},
+  url = {https://arxiv.org/abs/2607.19790}
+}
+```
+
+[Paper on arXiv](https://arxiv.org/abs/2607.19790) · [Citation metadata](CITATION.cff)
