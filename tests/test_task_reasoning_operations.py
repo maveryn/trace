@@ -31,7 +31,7 @@ def _task_doc(task_id: str) -> Path:
 def _task_source(task_id: str) -> Path:
     task_prefix, scene_id, objective = task_id.split("__", maxsplit=2)
     domain = task_prefix.removeprefix("task_")
-    return ROOT / "trace" / "tasks" / domain / scene_id / f"{objective}.py"
+    return ROOT / "src" / "trace_tasks" / "tasks" / domain / scene_id / f"{objective}.py"
 
 
 def _literal_source_operations(task_id: str) -> tuple[str, ...]:

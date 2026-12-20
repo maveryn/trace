@@ -1156,9 +1156,9 @@
   },
   "provenance": {
     "catalog_path": "docs/task_catalog/catalog.v1.json",
-    "catalog_sha256": "2a95577a1e6c10856e1f1978fcb732025b032a39fafec69e187509bdbd24dbb5",
+    "catalog_sha256": "ae8bfd944285be29cb1548cbc9c056d121469a31095a0de26ec6ceca54c32a2b",
     "public_generation_source_root": "src/trace_tasks",
-    "public_generation_source_sha256": "bac4d996c0ad83e30eec23f1c1f08a1e86a0dc2fa43e32ec49222d0d7b9e800c",
+    "public_generation_source_sha256": "3f99b7ebe78165e07d00a1ac463f34c9c9851620c8ae8056d9715e8bcbf94b91",
     "revision_semantics": "Exact release inputs are identified by content hashes; no pre-generation git revision is represented as containing these generated artifacts."
   },
   "runtime": {
@@ -1166,8 +1166,8 @@
       "cairo": "1.18.0",
       "pillow_features": {
         "avif": "1.4.1",
-        "freetype2": "2.14.0",
-        "fribidi": "1.0.16",
+        "freetype2": "2.14.3",
+        "fribidi": "1.0.13",
         "harfbuzz": "13.2.1",
         "jpg_2000": "2.5.4",
         "libjpeg_turbo": "3.1.4.1",
@@ -1175,7 +1175,7 @@
         "littlecms2": "2.18",
         "raqm": "0.10.3",
         "webp": "1.6.0",
-        "zlib": "1.3.1",
+        "zlib": "1.3",
         "zlib_ng": "2.3.3"
       }
     },
@@ -1196,7 +1196,7 @@
     },
     "python": {
       "implementation": "CPython",
-      "version": "3.12.11"
+      "version": "3.12.3"
     }
   },
   "schema_version": "trace_release_gallery_v1",
